@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Attendance Register - a simple student attendance management application." />
+  <title>Attendance Register</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">AR</div>
+      <div>
+        <h1>Attendance Register</h1>
+        <p>Simple, fast student attendance management</p>
+      </div>
+    </div>
+    <div class="date-chip" id="todayLabel"></div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Attendance summary">
+      <article class="stat-card">
+        <span class="stat-label">Total Students</span>
+        <strong id="totalStudents">0</strong>
+      </article>
+      <article class="stat-card present-card">
+        <span class="stat-label">Present</span>
+        <strong id="totalPresent">0</strong>
+      </article>
+      <article class="stat-card absent-card">
+        <span class="stat-label">Absent</span>
+        <strong id="totalAbsent">0</strong>
+      </article>
+      <article class="stat-card rate-card">
+        <span class="stat-label">Attendance Rate</span>
+        <strong id="attendanceRate">0%</strong>
+      </article>
+    </section>
+
+    <section class="panel controls-panel">
+      <div class="panel-heading">
+        <div>
+          <h2>Manage Attendance</h2>
+          <p>Add students, then mark each student present or absent.</p>
+        </div>
+        <button class="secondary-btn" id="clearAllBtn" type="button">Clear All</button>
+      </div>
+
+      <form id="studentForm" class="student-form" novalidate>
+        <div class="field-group">
+          <label for="studentName">Student Name</label>
+          <input id="studentName" name="studentName" type="text" maxlength="80" placeholder="e.g. Ada Okafor" autocomplete="off" />
+          <small id="formMessage" class="form-message" aria-live="polite"></small>
+        </div>
+        <button class="primary-btn" type="submit">+ Add Student</button>
+      </form>
+
+      <div class="toolbar">
+        <label class="search-box" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search student names..." autocomplete="off" />
+        </label>
+        <button class="secondary-btn" id="exportBtn" type="button">Export CSV</button>
+      </div>
+    </section>
+
+    <section class="panel table-panel">
+      <div class="panel-heading table-heading">
+        <div>
+          <h2>Attendance List</h2>
+          <p id="resultLabel">0 students</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Student Name</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">✓</div>
+        <h3>No students yet</h3>
+        <p>Add a student above to start taking attendance.</p>
+      </div>
+    </section>
+
+    <p class="storage-note">✓ Attendance is automatically saved in your browser using Local Storage.</p>
+  </main>
+
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-card">
+      <div class="modal-heading">
+        <div>
+          <h2 id="editTitle">Edit Attendance Record</h2>
+          <p>Update the student's name or attendance status.</p>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+      <form id="editForm" novalidate>
+        <input type="hidden" id="editId" />
+        <div class="field-group">
+          <label for="editName">Student Name</label>
+          <input id="editName" type="text" maxlength="80" />
+        </div>
+        <div class="field-group">
+          <label for="editStatus">Attendance Status</label>
+          <select id="editStatus">
+            <option value="Present">Present</option>
+            <option value="Absent">Absent</option>
+          </select>
+        </div>
+        <small id="editMessage" class="form-message" aria-live="polite"></small>
+        <div class="modal-actions">
+          <button id="cancelEditBtn" class="secondary-btn" type="button">Cancel</button>
+          <button class="primary-btn" type="submit">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
